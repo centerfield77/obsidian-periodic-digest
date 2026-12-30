@@ -138,7 +138,7 @@ export class BackfillRangeModal extends Modal {
     contentEl.createEl("h2", {
       text: this.t("期間を指定して一括生成（バックフィル）", "Backfill Digests for Date Range"),
     });
-    contentEl.createEl("div", {
+    contentEl.createDiv({
       cls: "periodic-digest-hint",
       text: this.t(
         "終了日はデフォルトで「今日」になっています。端末Aで一括生成したあと端末Bでも同じ期間を実行すると、端末Aの内容を残したまま端末Bの差分（同一プロジェクトの活動含む）が重複なくブレンド更新されます。",
@@ -225,10 +225,9 @@ export class BackfillRangeModal extends Modal {
 
     updateRangeSummary();
 
-    const logBox = contentEl.createDiv({ cls: "periodic-digest-preview-box" });
-    logBox.style.display = "none";
-    logBox.style.maxHeight = "220px";
-    logBox.style.marginTop = "8px";
+    const logBox = contentEl.createDiv({
+      cls: "periodic-digest-preview-box periodic-digest-backfill-log periodic-digest-hidden",
+    });
 
     let startBtn!: ButtonComponent;
     let cancelBtn!: ButtonComponent;
@@ -263,7 +262,7 @@ export class BackfillRangeModal extends Modal {
             this.cancelRequested = false;
             startBtn.setDisabled(true);
             cancelBtn.setButtonText(this.t("中断する", "Stop"));
-            logBox.style.display = "block";
+            logBox.removeClass("periodic-digest-hidden");
             const lines: string[] = [];
 
             const res = await this.orchestrator.backfillDateRange({

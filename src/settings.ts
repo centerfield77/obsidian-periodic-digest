@@ -41,8 +41,6 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("periodic-digest-settings");
 
-    containerEl.createEl("h2", { text: "Periodic Digest" });
-
     const nav = containerEl.createDiv({ cls: "periodic-digest-tabs" });
     const tabs: Array<{ id: SettingsTabId; label: string }> = [
       { id: "general", label: this.t("基本設定 & AI CLI", "General & AI CLI") },
@@ -80,7 +78,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         "✨ Zero OAuth or API Key Setup Required"
       ),
     });
-    intro.createEl("div", {
+    intro.createDiv({
       cls: "periodic-digest-hint",
       text: this.t(
         "選んだサブスク AI CLI（agy / claude / codex）に既に接続されている公式プラグインや MCP（Google Calendar / Google Docs & Drive / Slack MCP 等・複数アカウント対応）、ログイン済みの gh CLI、ローカルのセッション履歴をそのまま読み取り専用で自動収集します。",
@@ -160,9 +158,9 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
           .onClick(() => this.plugin.openBackfillModal())
       );
 
-    containerEl.createEl("h3", {
-      text: this.t("自動収集するデータソース", "Automatic Data Sources"),
-    });
+    new Setting(containerEl)
+      .setName(this.t("自動収集するデータソース", "Automatic data sources"))
+      .setHeading();
 
     new Setting(containerEl)
       .setName(
@@ -226,9 +224,9 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         })
       );
 
-    containerEl.createEl("h3", {
-      text: this.t("日付区切り & 複数端末（2台持ち Mac）同期", "Day Boundary & Multi-Mac Sync"),
-    });
+    new Setting(containerEl)
+      .setName(this.t("日付区切り & 複数端末（2台持ち Mac）同期", "Day boundary & multi-Mac sync"))
+      .setHeading();
 
     const fmtHour = (h: number) => `${String(h).padStart(2, "0")}:00`;
     const boundarySetting = new Setting(containerEl)
@@ -243,7 +241,6 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         sl
           .setLimits(0, 8, 1)
           .setValue(s.dayBoundaryHour)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             s.dayBoundaryHour = val;
             boundarySetting.setDesc(
@@ -337,7 +334,6 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         )
         .addButton((btn) =>
           btn
-            .setWarning()
             .setButtonText("×")
             .onClick(async () => {
               s.icalFeeds.splice(idx, 1);
@@ -384,7 +380,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         })
       );
 
-    adv.createEl("div", {
+    adv.createDiv({
       cls: "periodic-digest-hint",
       text: this.t(
         "除外パスパターン（1行に1つ・機密案件フォルダの除外用）:",
@@ -396,12 +392,12 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
       placeholder: "secret-client\n*/nda-project/*",
     });
     exArea.value = s.excludePathPatterns.join("\n");
-    exArea.addEventListener("change", async () => {
+    exArea.addEventListener("change", () => {
       s.excludePathPatterns = exArea.value
         .split("\n")
         .map((x) => x.trim())
         .filter(Boolean);
-      await this.plugin.saveSettings();
+      void this.plugin.saveSettings();
     });
   }
 
@@ -488,7 +484,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
     // Visual explanation box so the behavior relative to dayBoundaryHour is 100% transparent
     const flowCard = containerEl.createDiv({ cls: "periodic-digest-card" });
     if (currentTimingMode === "finalize-only") {
-      flowCard.createEl("div", {
+      flowCard.createDiv({
         cls: "periodic-digest-hint",
         text:
           period === "daily"
@@ -502,7 +498,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
               ),
       });
     } else if (currentTimingMode === "preview-and-finalize") {
-      flowCard.createEl("div", {
+      flowCard.createDiv({
         cls: "periodic-digest-hint",
         text:
           period === "daily"
@@ -536,7 +532,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
             })
         );
     } else {
-      flowCard.createEl("div", {
+      flowCard.createDiv({
         cls: "periodic-digest-hint",
         text: this.t(
           "💡 自動実行は行いません。左リボンの ✨ ボタンやコマンドパレットから好きなタイミングで実行できます。",
@@ -571,9 +567,9 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         );
     }
 
-    containerEl.createEl("h3", {
-      text: this.t("1. ノートテンプレートと差し込み位置", "1. Note Template & Placement"),
-    });
+    new Setting(containerEl)
+      .setName(this.t("ノートテンプレートと差し込み位置", "Note template & placement"))
+      .setHeading();
 
     new Setting(containerEl)
       .setName(this.t("ノート設定・テンプレートの参照元", "Note path & template source"))
@@ -619,7 +615,7 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
             })
         );
 
-      containerEl.createEl("div", {
+      containerEl.createDiv({
         text: this.t(
           "ノート新規作成テンプレート（{{date:YYYY-MM-DD}}, {{monday:YYYY-MM-DD}}, {{ai_digest}} 対応）:",
           "Inline note creation template:"
@@ -630,9 +626,9 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         cls: "periodic-digest-textarea",
       });
       noteTplArea.value = p.inlineNoteTemplate;
-      noteTplArea.addEventListener("change", async () => {
+      noteTplArea.addEventListener("change", () => {
         p.inlineNoteTemplate = noteTplArea.value;
-        await this.plugin.saveSettings();
+        void this.plugin.saveSettings();
       });
     }
 
@@ -675,12 +671,14 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         );
     }
 
-    containerEl.createEl("h3", {
-      text: this.t(
-        "2. まとめ方のカスタマイズ（出力骨格 & 自然言語指示）",
-        "2. Summarization Style (Markdown Skeleton & Natural-Language Prompt)"
-      ),
-    });
+    new Setting(containerEl)
+      .setName(
+        this.t(
+          "まとめ方のカスタマイズ（出力骨格 & 自然言語指示）",
+          "Summarization style (Markdown skeleton & natural-language prompt)"
+        )
+      )
+      .setHeading();
 
     const matchingPresets = PROMPT_PRESETS.filter((pr) => pr.period === period);
     new Setting(containerEl)
@@ -700,10 +698,10 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
         });
       });
 
-    containerEl.createEl("div", {
+    containerEl.createDiv({
       text: this.t(
         "AI が出力する Markdown フォーマット（見出し・箇条書きの骨格）:",
-        "Desired Output Markdown Skeleton:"
+        "Desired output Markdown skeleton:"
       ),
       cls: "periodic-digest-hint",
     });
@@ -711,12 +709,12 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
       cls: "periodic-digest-textarea-lg",
     });
     formatArea.value = p.outputFormatTemplate;
-    formatArea.addEventListener("change", async () => {
+    formatArea.addEventListener("change", () => {
       p.outputFormatTemplate = formatArea.value;
-      await this.plugin.saveSettings();
+      void this.plugin.saveSettings();
     });
 
-    containerEl.createEl("div", {
+    containerEl.createDiv({
       text: this.t(
         "まとめ方の指示（自然言語で自由に記述）:",
         "Natural-language summarization instructions:"
@@ -727,9 +725,9 @@ export class PeriodicDigestSettingTab extends PluginSettingTab {
       cls: "periodic-digest-textarea",
     });
     instrArea.value = p.naturalLanguageInstruction;
-    instrArea.addEventListener("change", async () => {
+    instrArea.addEventListener("change", () => {
       p.naturalLanguageInstruction = instrArea.value;
-      await this.plugin.saveSettings();
+      void this.plugin.saveSettings();
     });
 
     const actionSetting = new Setting(containerEl)

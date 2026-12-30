@@ -1,4 +1,4 @@
-import { Notice, Plugin } from "obsidian";
+import { Notice, Plugin, getLanguage } from "obsidian";
 import {
   DeviceLocalSettings,
   PeriodicDigestSettings,
@@ -24,7 +24,7 @@ import { detectEffectiveWeekStart } from "./writer/periodicNotes";
 
 function detectInitialLanguage(): UiLanguage {
   try {
-    const obsidianLang = window.localStorage?.getItem("language") || "";
+    const obsidianLang = getLanguage() || "";
     if (obsidianLang.toLowerCase().startsWith("ja")) return "ja";
   } catch {
     // ignore
@@ -37,8 +37,8 @@ export default class PeriodicDigestPlugin extends Plugin {
   deviceSettings!: DeviceLocalSettings;
   orchestrator!: DigestOrchestrator;
 
-  private startupTimer: ReturnType<typeof setTimeout> | null = null;
-  private wakeCatchUpTimer: ReturnType<typeof setTimeout> | null = null;
+  private startupTimer: number | null = null;
+  private wakeCatchUpTimer: number | null = null;
   private lastScheduledRuns = new Map<string, string>();
   private lastCatchUpDayKey = "";
   private lastTickEpochMs = Date.now();
@@ -70,19 +70,19 @@ export default class PeriodicDigestPlugin extends Plugin {
     this.app.workspace.onLayoutReady(() => {
       this.lastCatchUpDayKey = getLogicalDateKey(new Date(), this.settings.dayBoundaryHour);
       const delayMs = Math.max(5, this.settings.startupDelaySeconds || 30) * 1000;
-      this.startupTimer = setTimeout(() => {
+      this.startupTimer = window.setTimeout(() => {
         void this.orchestrator.runStartupCatchUp();
       }, delayMs);
     });
   }
 
   onunload(): void {
-    if (this.startupTimer) {
-      clearTimeout(this.startupTimer);
+    if (this.startupTimer !== null) {
+      window.clearTimeout(this.startupTimer);
       this.startupTimer = null;
     }
-    if (this.wakeCatchUpTimer) {
-      clearTimeout(this.wakeCatchUpTimer);
+    if (this.wakeCatchUpTimer !== null) {
+      window.clearTimeout(this.wakeCatchUpTimer);
       this.wakeCatchUpTimer = null;
     }
   }
@@ -343,9 +343,9 @@ export default class PeriodicDigestPlugin extends Plugin {
     const wokeFromSleep = elapsedSinceLastTick > 5 * 60_000;
     if (dayRolledOver || wokeFromSleep) {
       this.lastCatchUpDayKey = todayKey;
-      if (!this.wakeCatchUpTimer) {
+      if (this.wakeCatchUpTimer === null) {
         const delayMs = Math.max(5, this.settings.startupDelaySeconds || 30) * 1000;
-        this.wakeCatchUpTimer = setTimeout(() => {
+        this.wakeCatchUpTimer = window.setTimeout(() => {
           this.wakeCatchUpTimer = null;
           void this.orchestrator.runStartupCatchUp();
         }, delayMs);

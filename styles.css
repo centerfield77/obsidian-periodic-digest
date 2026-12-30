@@ -91,6 +91,15 @@
   font-size: 12.5px;
 }
 
+.periodic-digest-backfill-log {
+  max-height: 220px;
+  margin-top: 8px;
+}
+
+.periodic-digest-hidden {
+  display: none;
+}
+
 .periodic-digest-settings .setting-item {
   gap: 16px;
 }

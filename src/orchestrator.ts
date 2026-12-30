@@ -428,7 +428,7 @@ export class DigestOrchestrator {
 
     let waited = 0;
     while (isObsidianSyncBusy(this.app) && waited < 45_000) {
-      await new Promise((r) => setTimeout(r, 3000));
+      await new Promise((r) => window.setTimeout(r, 3000));
       waited += 3000;
     }
 

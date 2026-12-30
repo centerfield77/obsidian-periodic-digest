@@ -1,12 +1,13 @@
 {
   "name": "obsidian-periodic-digest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Obsidian plugin to summarize multi-account work and personal activity into Daily, Weekly, and Monthly notes using subscription AI CLIs.",
   "main": "main.js",
   "type": "module",
   "scripts": {
     "dev": "node esbuild.config.mjs",
     "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "lint": "eslint src manifest.json",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -26,9 +27,12 @@
     "@types/node": "^22.10.0",
     "builtin-modules": "^4.0.0",
     "esbuild": "^0.24.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.11.4",
     "tslib": "^2.8.1",
     "typescript": "^5.7.3",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^3.0.5"
   }
 }

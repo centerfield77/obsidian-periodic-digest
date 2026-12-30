@@ -118,7 +118,12 @@ export function parseClaudeSessionJsonl(params: {
     }
 
     const msg = obj.message as { role?: string; content?: unknown } | undefined;
-    const type = String(obj.type || msg?.role || "");
+    const type =
+      typeof obj.type === "string"
+        ? obj.type
+        : typeof msg?.role === "string"
+          ? msg.role
+          : "";
     if (type === "user") {
       const text = extractClaudeTextContent(msg?.content ?? obj.content);
       if (text && !text.startsWith("<local-command") && userPrompts.length < 8) {
@@ -202,7 +207,7 @@ export function parseAntigravityTranscriptJsonl(params: {
       if (!firstInWindowTs) firstInWindowTs = createdAt;
     }
 
-    const stepType = String(obj.type || "");
+    const stepType = typeof obj.type === "string" ? obj.type : "";
     const content = typeof obj.content === "string" ? obj.content : "";
 
     if (stepType === "USER_INPUT" && content) {

@@ -39,10 +39,10 @@ export async function runSubscriptionLlm(params: {
       let stderr = "";
       let timedOut = false;
 
-      const timer = setTimeout(() => {
+      const timer = window.setTimeout(() => {
         timedOut = true;
         child.kill("SIGTERM");
-        setTimeout(() => {
+        window.setTimeout(() => {
           try {
             child.kill("SIGKILL");
           } catch {
@@ -60,7 +60,7 @@ export async function runSubscriptionLlm(params: {
       });
 
       child.on("error", (err) => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         reject(
           new Error(
             `Failed to launch "${spec.command}" (${spec.provider}): ${err.message}. Check that the CLI is installed and signed in.`
@@ -69,7 +69,7 @@ export async function runSubscriptionLlm(params: {
       });
 
       child.on("close", (code) => {
-        clearTimeout(timer);
+        window.clearTimeout(timer);
         if (timedOut) {
           reject(
             new Error(
