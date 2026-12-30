@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-label="Periodic Digest Fictional Obsidian UI Mockup">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13131c"/>
+      <stop offset="100%" stop-color="#1b1a29"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="digestCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#232136"/>
+      <stop offset="100%" stop-color="#1d1b2e"/>
+    </linearGradient>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Backdrop -->
+  <rect width="1120" height="660" rx="18" fill="url(#bgGrad)"/>
+
+  <!-- Main Obsidian Window -->
+  <g filter="url(#shadow)">
+    <rect x="44" y="36" width="1032" height="588" rx="14" fill="#181824" stroke="#2e2d42" stroke-width="1.5"/>
+
+    <!-- macOS Window Top Bar -->
+    <rect x="44" y="36" width="1032" height="40" rx="14" fill="#14141f"/>
+    <rect x="44" y="60" width="1032" height="16" fill="#14141f"/>
+    <line x1="44" y1="76" x2="1076" y2="76" stroke="#29283d" stroke-width="1"/>
+    <circle cx="68" cy="56" r="6" fill="#ff5f56"/>
+    <circle cx="88" cy="56" r="6" fill="#ffbd2e"/>
+    <circle cx="108" cy="56" r="6" fill="#27c93f"/>
+    <text x="560" y="61" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13" fill="#9493b0" font-weight="500">02_Daily / 2026-10-14.md — Obsidian</text>
+
+    <!-- Left Ribbon -->
+    <rect x="44" y="76" width="44" height="548" fill="#13131d"/>
+    <line x1="88" y1="76" x2="88" y2="624" stroke="#29283d" stroke-width="1"/>
+    <!-- Sparkles Ribbon Icon Highlighted -->
+    <rect x="54" y="96" width="24" height="24" rx="6" fill="#8b5cf6" fill-opacity="0.22" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="66" y="113" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#c4b5fd">✦</text>
+    <circle cx="66" cy="144" r="5" fill="none" stroke="#5d5c78" stroke-width="1.5"/>
+    <rect x="61" y="170" width="10" height="10" rx="2" fill="none" stroke="#5d5c78" stroke-width="1.5"/>
+
+    <!-- File Explorer Sidebar -->
+    <rect x="88" y="76" width="190" height="548" fill="#151520"/>
+    <line x1="278" y1="76" x2="278" y2="624" stroke="#29283d" stroke-width="1"/>
+    <text x="106" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#6e6d8a" font-weight="700" letter-spacing="0.06em">PERIODIC NOTES</text>
+    <rect x="98" y="120" width="170" height="28" rx="6" fill="#8b5cf6" fill-opacity="0.18"/>
+    <text x="112" y="138" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12.5" fill="#ddd6fe" font-weight="600">2026-10-14.md</text>
+    <text x="112" y="168" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12.5" fill="#8584a3">2026-10-13.md</text>
+    <text x="112" y="196" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12.5" fill="#8584a3">2026-10-12.md</text>
+
+    <text x="106" y="238" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="11" fill="#6e6d8a" font-weight="700" letter-spacing="0.06em">WEEKLY &amp; MONTHLY</text>
+    <text x="112" y="264" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12.5" fill="#a5b4fc">Weekly/2026-W42.md</text>
+    <text x="112" y="292" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12.5" fill="#93c5fd">Monthly/2026-10.md</text>
+
+    <!-- Note Editor Area -->
+    <text x="318" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="24" fill="#f1f0ff" font-weight="700">2026-10-14 (Wed)</text>
+
+    <!-- Handwritten Section (Untouched) -->
+    <rect x="318" y="142" width="380" height="110" rx="10" fill="#1d1d2b" stroke="#2d2c42" stroke-width="1"/>
+    <text x="336" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="14" fill="#e2e0f5" font-weight="600">### Notes &amp; Personal Diary</text>
+    <rect x="536" y="151" width="146" height="20" rx="10" fill="#2b2a40"/>
+    <text x="609" y="165" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#a3a1c2">Handwritten · Never overwritten</text>
+    <text x="336" y="194" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#b9b8d4">• Morning coffee walk &amp; sketched Q4 architecture ideas</text>
+    <text x="336" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#b9b8d4">• Late-night coding sprint until 02:15 AM (grouped into Oct 14)</text>
+
+    <!-- AI Generated Digest Block -->
+    <rect x="318" y="268" width="722" height="328" rx="12" fill="url(#digestCard)" stroke="#7c3aed" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="318" y="268" width="722" height="36" rx="12" fill="#8b5cf6" fill-opacity="0.14"/>
+    <text x="338" y="291" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="11.5" fill="#c4b5fd">&lt;!-- PERIODIC-DIGEST:START · Auto-merged from Work Mac + Personal Mac --&gt;</text>
+
+    <text x="338" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="16" fill="#f5f3ff" font-weight="700">### Daily Activity Digest</text>
+
+    <text x="338" y="360" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13.5" fill="#a78bfa" font-weight="600">Progress by Project &amp; Account</text>
+    <text x="348" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#e4e3f5">• <tspan font-weight="700" fill="#ffffff">Acme Core API</tspan> (Work): Shipped PR #142 fixing token refresh race condition; aligned rollout in #backend-eng.</text>
+    <text x="348" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#e4e3f5">• <tspan font-weight="700" fill="#ffffff">Orbit OSS CLI</tspan> (Personal): Prototyped streaming parser in Claude Code &amp; Antigravity; closed 3 issues.</text>
+
+    <text x="338" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13.5" fill="#a78bfa" font-weight="600">Meetings &amp; Docs</text>
+    <text x="348" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#e4e3f5">• <tspan font-weight="600">Q4 Architecture Sync</tspan> (14:00–15:00) — Added caching benchmarks to "API v3 Migration Spec" Google Doc.</text>
+
+    <text x="338" y="500" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13.5" fill="#a78bfa" font-weight="600">Follow-ups &amp; Next Actions</text>
+    <text x="348" y="524" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#cbd5e1">☐ Benchmark Redis connection pooling on staging</text>
+    <text x="348" y="548" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="13" fill="#cbd5e1">☐ Publish v0.2 release notes for Orbit CLI</text>
+
+    <!-- Floating Zero-Config Settings Badge Card (Top-Right) -->
+    <g filter="url(#shadow)">
+      <rect x="716" y="100" width="326" height="152" rx="12" fill="#212033" stroke="#4c4875" stroke-width="1.2"/>
+      <text x="736" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Inter', sans-serif" font-size="12" fill="#c4b5fd" font-weight="700" letter-spacing="0.04em">ZERO-CONFIG SUBSCRIPTION ENGINE</text>
+      <rect x="736" y="138" width="286" height="28" rx="6" fill="#171625" stroke="#383559" stroke-width="1"/>
+      <text x="748" y="156" font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="12" fill="#e2e8f0">CLI: Antigravity / Claude / Codex</text>
+
+      <rect x="736" y="176" width="136" height="24" rx="12" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.5"/>
+      <text x="804" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#6ee7b7" font-weight="600">$0 Extra API Keys</text>
+
+      <rect x="880" y="176" width="142" height="24" rx="12" fill="#6366f1" fill-opacity="0.2" stroke="#818cf8" stroke-opacity="0.5"/>
+      <text x="951" y="192" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#c7d2fe" font-weight="600">04:00 Day Cutoff</text>
+
+      <text x="736" y="226" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#9ca3af">✓ Multi-Mac Delta Blend   ✓ Custom Prompts</text>
+    </g>
+  </g>
+</svg>

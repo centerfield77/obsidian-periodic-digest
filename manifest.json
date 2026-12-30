@@ -1,0 +1,10 @@
+{
+  "id": "periodic-digest",
+  "name": "Periodic Digest",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Aggregate multi-account Slack, Google Calendar, Google Docs, GitHub, and local coding agent logs into Daily, Weekly, and Monthly notes using your existing AI subscriptions.",
+  "author": "centerfield77",
+  "authorUrl": "https://github.com/centerfield77",
+  "isDesktopOnly": true
+}
